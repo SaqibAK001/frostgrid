@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');const {assessVisibility}=require('../app/static/vision.js');
+function img(f){const a=new Uint8ClampedArray(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const v=f(x,y);const i=(y*64+x)*4;a.set([v,v,v,255],i);}return a;}
+const clear=assessVisibility(img((x,y)=>(Math.floor(x/4)+Math.floor(y/4))%2?210:40),64,64);const hazy=assessVisibility(img((x,y)=>(Math.floor(x/4)+Math.floor(y/4))%2?200:180),64,64);assert(hazy.haze>clear.haze);assert.equal(assessVisibility(img(()=>0),64,64).haze,null);assert.throws(()=>assessVisibility(new Uint8Array(4),1,1));console.log('Vision tests passed: haze ordering, dark rejection, invalid size.');

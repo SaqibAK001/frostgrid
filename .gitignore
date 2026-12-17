@@ -1,0 +1,85 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Python cache and compiled artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local environment files and API keys
+.env
+.env.*
+!.env.example
+!.env.sample
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+secrets.json
+credentials.json
+service-account*.json
+*api-key*.txt
+*api_key*.txt
+
+# AWS and Docker local credential/configuration directories
+.aws/
+.docker/
+docker-config/
+aws-credentials
+aws_credentials
+aws-credentials.csv
+accessKeys.csv
+*access-key*.csv
+
+# FrostGrid patch backups and local copies
+.frostgrid-groq-backup-*/
+.frostgrid-groq-quality-backup-*/
+*.bak
+*.orig
+*.tmp
+
+# Local logs, temporary storage, exported demos
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+exports/
+tmp/
+temp/
+
+# Local archives; keep the source code, not duplicate ZIP packages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Node / frontend development
+node_modules/
+.npm/
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

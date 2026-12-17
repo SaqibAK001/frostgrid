@@ -1,0 +1,9 @@
+services:
+  frostgrid:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ENABLE_LIVE: "true"
+      REQUESTS_PER_MINUTE: "30"
+    restart: unless-stopped
