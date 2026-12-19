@@ -13,3 +13,4 @@ $('journey-start').addEventListener('click',()=>{if(journey||busy)return;const m
  if(useGPS){watch=navigator.geolocation.watchPosition(p=>{if(!journey)return;if(p.coords.accuracy>250){setText('journey-status','GPS accuracy too low; waiting for better fix');return;}journey.position={lat:p.coords.latitude,lon:p.coords.longitude};journey.fixAt=Date.now();if(!journey.route)refreshJourney();},e=>{stopJourney('GPS unavailable: '+e.message);},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});}else refreshJourney();timer=setInterval(()=>{if(journey)refreshJourney();},60000);});
 $('journey-stop').addEventListener('click',()=>stopJourney());$('journey-refresh').addEventListener('click',()=>refreshJourney());
 $('plan-form').addEventListener('submit',()=>{if(journey)stopJourney('Stopped: manual analysis requested');},true);
+

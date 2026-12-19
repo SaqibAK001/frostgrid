@@ -12,6 +12,7 @@ def risk(p,t,severity):
     b=math.exp(-((p[0]-15)**2+(p[1]-(14-t*.5))**2)/14)
     return round(min(100,100*severity*(.83*a+.65*b)),1)
 
+
 def route(start,end,t,severity,weight,closed):
     q=[(0,0,start)]; best={start:0}; prev={}; expanded=0
     while q:

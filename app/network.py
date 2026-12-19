@@ -9,6 +9,7 @@ TYPES={'fog':45,'ice':40,'snow':30,'flooding':35,'obstruction':45}
 LOCK=threading.RLock()
 LOCAL={}
 
+
 def cell(lat,lon): return f'{math.floor(lat*10)}:{math.floor(lon*10)}'
 def cells_near(lat,lon):
     a,b=math.floor(lat*10),math.floor(lon*10)

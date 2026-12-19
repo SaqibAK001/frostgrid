@@ -11,6 +11,7 @@ from .predictive import forecast, arrival_times, remaining_route, choose
 from datetime import datetime, timezone
 from . import network
 
+
 log=logging.getLogger('frostgrid')
 app=FastAPI(title='FrostGrid AI',version='4.0.0',description='Experimental winter route-risk planning. Not a safety guarantee.')
 STATIC=Path(__file__).parent/'static'

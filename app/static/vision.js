@@ -12,3 +12,4 @@ function assessVisibility(rgba,w,h){
 }
 root.assessVisibility=assessVisibility;if(typeof module!=='undefined')module.exports={assessVisibility};
 })(typeof window!=='undefined'?window:globalThis);
+

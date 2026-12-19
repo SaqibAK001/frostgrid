@@ -10,6 +10,7 @@ def at_time(hourly, eta):
     if any(v is None for v in vals): raise ValueError('Missing forecast field')
     return Weather(*map(float,vals),observed_at=target+'Z')
 
+
 async def forecast(client,points,etas):
     params={'latitude':','.join(str(p[0]) for p in points),'longitude':','.join(str(p[1]) for p in points),'hourly':FIELDS,'forecast_days':3,'timezone':'GMT','wind_speed_unit':'kmh'}
     r=await client.get('https://api.open-meteo.com/v1/forecast',params=params);r.raise_for_status()
